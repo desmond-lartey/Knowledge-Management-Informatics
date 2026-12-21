@@ -1,4 +1,4 @@
-# GeoAI to Planning Intelligence
+# Artificial Intelligence as knowledge infrastructure
 
 **A Spatial Decision-Support Framework for Urban Governance**
 
