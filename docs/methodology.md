@@ -46,7 +46,7 @@ Exact formulas are given in [Indicators](indicators.md).
 
 Five perceptual indicators are derived from the three primary measurements. These are **morphological proxies computed from overhead imagery**, not direct measurements of lived human perception. The perception literature (Lynch, Ewing and Handy, Tuan) provides the conceptual vocabulary for interpreting morphological patterns in governance-relevant terms; the measurements themselves are grounded in overhead spatial data. This approach follows an established strand of GeoAI research using remotely sensed data to derive morphology-based proxies for perceptual qualities at scale.
 
-The five indicators , greenness, openness, enclosure, walkability, imageability , are normalised via min-max scaling and combined into a **Perceptual Quality Index (PQI)**. A parallel set of risk indicators , sprawl, environmental degradation, infrastructure deficiency , is combined into a **Combined Urban Risk Index (CURI)**. Full formulas and weights are in [Indicators](indicators.md).
+The five indicators , greenness, openness, enclosure, walkability, imageability , are normalised via min-max scaling and combined into a **Perceptual Quality Index (PQI)**. Three deficit indicators (spatial quality deficit, vegetation deficit, network accessibility deficit) are combined into a **composite priority score (CPS)**, a morphology-based prioritisation score rather than a measure of urban risk. Full formulas and weights are in [Indicators](indicators.md).
 
 ## Stage 5 , Rule-based recommendations
 

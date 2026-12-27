@@ -15,22 +15,16 @@ from scipy.stats import spearmanr
 import matplotlib.pyplot as plt
 
 # ── Update these two paths ────────────────────────────────────
-DATA_PATH   = "AL_urban_grid_results.csv"
+DATA_PATH   = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "revision", "data", "AL_revised_scores.csv")
 OUT_FIG_DIR = "figures_output"
 os.makedirs(OUT_FIG_DIR, exist_ok=True)
 
 df = pd.read_csv(DATA_PATH)
-df["enclosure_inv"] = 1 - df["enclosure"]
-
 schemes = {
-    "Baseline\n(0.25/0.20/0.20/0.20/0.15)":
-        dict(greenness=0.25, openness=0.20, enclosure_inv=0.20, walkability=0.20, imageability=0.15),
-    "Equal weights\n(0.20 each)":
-        dict(greenness=0.20, openness=0.20, enclosure_inv=0.20, walkability=0.20, imageability=0.20),
-    "Greenness-dominant\n(0.40/0.15/0.15/0.15/0.15)":
-        dict(greenness=0.40, openness=0.15, enclosure_inv=0.15, walkability=0.15, imageability=0.15),
-    "Accessibility-dominant\n(0.15/0.15/0.15/0.40/0.15)":
-        dict(greenness=0.15, openness=0.15, enclosure_inv=0.15, walkability=0.40, imageability=0.15),
+    "Baseline\n(0.3125/0.25/0.25/0.1875)": dict(greenness=0.3125, openness=0.25, walkability=0.25, imageability_distinct=0.1875),
+    "Equal weights\n(0.25 each)":          dict(greenness=0.25, openness=0.25, walkability=0.25, imageability_distinct=0.25),
+    "Greenness-dominant\n(0.40/0.20/0.20/0.20)":     dict(greenness=0.40, openness=0.20, walkability=0.20, imageability_distinct=0.20),
+    "Accessibility-dominant\n(0.20/0.20/0.40/0.20)": dict(greenness=0.20, openness=0.20, walkability=0.40, imageability_distinct=0.20),
 }
 
 pqi_df = pd.DataFrame({

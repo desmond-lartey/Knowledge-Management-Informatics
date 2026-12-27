@@ -8,18 +8,20 @@ The logic is evaluated as an ordered cascade , the first condition that a cell s
 
 | Priority | Condition | Recommendation |
 |---|---|---|
-| 1 | $CURI_i \geq 0.6$ **and** $PQI_i < 0.4$ | Green corridors; Walkability retrofit; Mixed-use densification |
-| 2 | $\text{InfraDef}_i > 0.5$ | Improve connectivity; Pedestrian & cycling infrastructure |
-| 3 | $\text{EnvDeg}_i > 0.6$ | Urban greening; Blue–green infrastructure |
+| 1 | $CPS_i \geq 0.6$ **and** $PQI_i < 0.4$ | Green corridors; Walkability retrofit; Mixed-use densification |
+| 2 | $NAD_i > 0.5$ | Improve connectivity; Pedestrian & cycling infrastructure |
+| 3 | $VD_i > 0.6$ | Urban greening; Blue–green infrastructure |
 | 4 | (otherwise) | Maintain & monitor |
+
+Thresholds are heuristic screening values on the 0–1 scale of each score; they were not calibrated against planning decisions. In the Alabama demonstration they mark 25.4% of cells for the priority score, 20.6% for PQI and 15.5% for the vegetation deficit, while the network accessibility threshold applies to 64.2% of cells because many cells contain no drivable road. Suggestions indicate where an intervention type deserves examination; they do not assess feasibility.
 
 ## Rationale for each rule
 
-**Priority 1 , Integrated intervention.** A cell with high combined risk ($CURI \geq 0.6$) and low perceptual quality ($PQI < 0.4$) has multiple intersecting problems: morphological, environmental, and infrastructural deficiencies co-occur. Single-dimension interventions would be insufficient, so the framework recommends an integrated package combining greening, walkability retrofitting, and mixed-use densification. This reflects contemporary planning theory emphasising multifunctional interventions for interconnected challenges.
+**Priority 1 , Integrated intervention.** A cell with a high composite priority score ($CPS \geq 0.6$) and low perceptual quality ($PQI < 0.4$) shows several deficits at once. Single-dimension interventions would be insufficient, so the framework recommends an integrated package combining greening, walkability retrofitting, and mixed-use densification. This reflects contemporary planning theory emphasising multifunctional interventions for interconnected challenges.
 
-**Priority 2 , Connectivity intervention.** A cell whose dominant problem is infrastructure deficiency ($\text{InfraDef} > 0.5$) , low road density combined with low walkability , needs improved network structure. The recommendation targets pedestrian and cycling infrastructure and street connectivity.
+**Priority 2 , Connectivity intervention.** A cell with a high network accessibility deficit ($NAD > 0.5$) , low road density combined with low walkability , needs improved network structure. The recommendation targets pedestrian and cycling infrastructure and street connectivity.
 
-**Priority 3 , Greening intervention.** A cell whose dominant problem is environmental degradation ($\text{EnvDeg} > 0.6$) , low greenness , is matched with nature-based strategies: urban greening and blue-green infrastructure.
+**Priority 3 , Greening intervention.** A cell with a high vegetation deficit ($VD > 0.6$) , low greenness , is matched with nature-based strategies: urban greening and blue-green infrastructure.
 
 **Priority 4 , Maintain and monitor.** A cell that satisfies none of the above conditions is in a stable configuration. It requires only monitoring and incremental management, not active intervention.
 
@@ -39,7 +41,7 @@ Across the 3,116 Alabama grid cells, the recommendation distribution reflects th
 
 ```python
 def recommend(row):
-    if row["combined_risk"] >= 0.6 and row["PQI"] < 0.4:
+    if row["composite_priority_score"] >= 0.6 and row["PQI"] < 0.4:
         return "Green corridors; Walkability retrofit; Mixed-use densification"
     if row["infra_deficiency"] > 0.5:
         return "Improve connectivity; Pedestrian & cycling infrastructure"

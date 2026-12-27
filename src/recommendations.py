@@ -16,48 +16,44 @@ import pandas as pd
 
 
 # Recommendation category labels
-GREEN_INTEGRATED = "Green corridors; Walkability retrofit; Mixed-use densification"
-CONNECTIVITY     = "Improve connectivity; Pedestrian & cycling infrastructure"
-GREENING         = "Urban greening; Blue-green infrastructure"
-MAINTAIN         = "Maintain & monitor"
+INTEGRATED   = "Integrated intervention (green corridors, walkability retrofit, mixed use)"
+CONNECTIVITY = "Connectivity and active travel infrastructure"
+GREENING     = "Urban greening and blue-green infrastructure"
+MAINTAIN     = "Maintain and monitor"
+GREEN_INTEGRATED = INTEGRATED   # name used in the original submission
+
+THRESHOLDS = {"cps": 0.6, "pqi": 0.4, "nad": 0.5, "vd": 0.6}
 
 
-def recommend(row):
+def recommend(row, t=THRESHOLDS):
     """
-    Assign a planning recommendation to a single grid cell.
-
-    Decision cascade , first satisfied condition wins:
-      1. High combined risk (>=0.6) AND low PQI (<0.4)  -> integrated
-      2. Infrastructure deficiency (>0.5)               -> connectivity
-      3. Environmental degradation (>0.6)               -> greening
-      4. otherwise                                      -> maintain
-
-    Ordering encodes a governance priority: the most troubled cells receive
-    integrated interventions before single-dimension deficiencies are
-    considered.
+    Ordered rules; the first rule that applies gives the single suggestion
+    (paper Section 2.4, Table 1):
+      1. composite priority score >= 0.6 and PQI < 0.4   -> integrated
+      2. network accessibility deficit > 0.5              -> connectivity
+      3. vegetation deficit > 0.6                         -> greening
+      4. otherwise                                        -> maintain and monitor
+    Thresholds are heuristic screening values, not calibrated against planning
+    decisions; their influence is tested in sensitivity.py and revision/.
+    Suggestions indicate where an intervention type deserves examination; they
+    do not assess feasibility.
     """
-    if row["combined_risk"] >= 0.6 and row["PQI"] < 0.4:
-        return GREEN_INTEGRATED
-    if row["infra_deficiency"] > 0.5:
+    if row["composite_priority_score"] >= t["cps"] and row["PQI"] < t["pqi"]:
+        return INTEGRATED
+    if row["network_access_deficit"] > t["nad"]:
         return CONNECTIVITY
-    if row["envdeg_score"] > 0.6:
+    if row["vegetation_deficit"] > t["vd"]:
         return GREENING
     return MAINTAIN
 
 
-def apply_recommendations(grid):
-    """
-    Apply the recommendation rule to every cell in a diagnostic grid.
-
-    Requires columns: combined_risk, PQI, infra_deficiency, envdeg_score.
-    Adds column: recommendations.
-    """
+def apply_recommendations(grid, t=THRESHOLDS):
+    """Adds column 'recommendations'. Requires the columns produced by indicators.compute_all."""
     grid = grid.copy()
-    grid["recommendations"] = grid.apply(recommend, axis=1)
+    grid["recommendations"] = grid.apply(recommend, axis=1, t=t)
     return grid
 
 
 def recommendation_summary(grid):
-    """Return a frequency table of recommendations across the grid."""
-    return grid["recommendations"].value_counts().rename_axis(
-        "recommendation").reset_index(name="count")
+    """Frequency table of suggestions across the grid."""
+    return grid["recommendations"].value_counts().rename_axis("recommendation").reset_index(name="count")

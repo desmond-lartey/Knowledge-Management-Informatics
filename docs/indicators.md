@@ -64,45 +64,47 @@ Walkability combines normalised road density with inverse normalised enclosure ,
 
 ### Imageability
 
-$$Im_i = \widetilde{\sqrt{BC_i}}$$
+$$Im_i = \widetilde{\left| BC_i - \overline{BC}_{N(i)} \right|}$$
 
-Imageability is the normalised square root of building coverage , a proxy for the built intensity and spatial presence that create morphological distinctiveness.
+Imageability is morphological distinctiveness: the absolute difference between a cell's building coverage and the mean building coverage of its eight neighbouring cells $N(i)$, min-max normalised. It rewards cells whose built form contrasts with their surroundings (Lynch's contrast and edges) and is only weakly related to building coverage itself (Spearman ρ = 0.26).
 
 ## Perceptual Quality Index (PQI)
 
 The five perceptual indicators are combined into a single composite via weighted linear aggregation:
 
-$$PQI_i = 0.25\,G_i + 0.20\,O_i + 0.20\,(1 - E_i) + 0.20\,W_i + 0.15\,Im_i$$
+$$PQI_i = 0.3125\,G_i + 0.25\,O_i + 0.25\,W_i + 0.1875\,Im_i$$
 
-$PQI_i \in [0, 1]$, with higher values indicating more favourable urban morphological conditions. The weighting scheme is examined for robustness in [Sensitivity Analysis](sensitivity.md), where the spatial pattern is shown to be stable (Spearman ρ = 0.856–0.980) across alternative weightings.
+Enclosure is reported as an indicator and enters walkability, but it no longer enters the PQI on its own, because $1 - E_i$ is identical to openness.
+
+$PQI_i \in [0, 1]$, with higher values indicating more favourable urban morphological conditions. The weighting scheme is examined for robustness in [Sensitivity Analysis](sensitivity.md), which reports both rank stability and the share of cells whose suggestion changes.
 
 ## Risk indicators
 
-Three risk indicators quantify conditions relevant for planning intervention.
+Three deficit indicators, used as morphology-based prioritisation scores, mark cells that need planning attention.
 
-### Sprawl score
+### Spatial quality deficit
 
-$$\text{Sprawl}_i = 1 - PQI_i$$
+$$SQD_i = 1 - PQI_i$$
 
-### Environmental degradation
+### Vegetation deficit
 
-$$\text{EnvDeg}_i = 1 - G_i$$
+$$VD_i = 1 - G_i$$
 
-### Infrastructure deficiency
+### Network accessibility deficit
 
-$$\text{InfraDef}_i = (1 - \widetilde{RD}_i) \times (1 - W_i)$$
+$$NAD_i = (1 - \widetilde{RD}_i) \times (1 - W_i)$$
 
-## Combined Urban Risk Index (CURI)
+## Composite priority score (CPS)
 
-The three risk indicators are combined into a single composite:
+The three deficit indicators are combined into one score used to order cells needing attention:
 
-$$CURI_i = 0.4\,\text{Sprawl}_i + 0.3\,\text{EnvDeg}_i + 0.3\,\text{InfraDef}_i$$
+$$CPS_i = 0.4\,SQD_i + 0.3\,VD_i + 0.3\,NAD_i$$
 
-$CURI_i \in [0, 1]$, with higher values indicating greater concentration of planning-relevant urban problems.
+$CPS_i \in [0, 1]$. Because $SQD_i = 1 - PQI_i$, the strong negative PQI–CPS correlation follows partly from construction.
 
 ## A note on internal consistency
 
-Because several indicators are algebraic transformations of a small number of underlying measurements (openness, enclosure, and imageability all derive from building coverage; greenness derives from vegetation coverage), strong correlations among them confirm the framework's computational design rather than providing independent construct validity. The correlation analysis in [Validation](validation.md) is therefore reported as a **computational consistency assessment**. The framework's practical value rests on expert face validity and sensitivity robustness, both documented in the validation pages.
+Because several indicators are algebraic transformations of a small number of underlying measurements (openness, enclosure, and imageability all derive from building coverage; greenness derives from vegetation coverage), strong correlations among them confirm the framework's computational design rather than providing independent construct validity. The correlation analysis in [Validation](validation.md) is therefore reported as a **computational consistency assessment**, not as construct validation. The framework's practical value rests on expert face validity and sensitivity robustness, both documented in the validation pages.
 
 ## Summary table
 
@@ -115,9 +117,9 @@ Because several indicators are algebraic transformations of a small number of un
 | Openness | $O$ | $BC$ | $1 - BC$ |
 | Enclosure | $E$ | $BC$ | $BC$ |
 | Walkability | $W$ | $RD$, $E$ | $\widetilde{RD} \times (1 - \widetilde{E})$ |
-| Imageability | $Im$ | $BC$ | $\widetilde{\sqrt{BC}}$ |
-| Perceptual Quality Index | $PQI$ | All perceptual | Weighted aggregation |
-| Sprawl | , | $PQI$ | $1 - PQI$ |
-| Environmental degradation | , | $G$ | $1 - G$ |
-| Infrastructure deficiency | , | $RD$, $W$ | $(1-\widetilde{RD})(1-W)$ |
-| Combined Urban Risk Index | $CURI$ | All risk | Weighted aggregation |
+| Imageability | $Im$ | $BC$ of cell and neighbours | $\widetilde{\lvert BC - \overline{BC}_{N}\rvert}$ |
+| Perceptual Quality Index | $PQI$ | $G, O, W, Im$ | Weighted aggregation |
+| Spatial quality deficit | $SQD$ | $PQI$ | $1 - PQI$ |
+| Vegetation deficit | $VD$ | $G$ | $1 - G$ |
+| Network accessibility deficit | $NAD$ | $RD$, $W$ | $(1-\widetilde{RD})(1-W)$ |
+| Composite priority score | $CPS$ | $SQD, VD, NAD$ | Weighted aggregation |

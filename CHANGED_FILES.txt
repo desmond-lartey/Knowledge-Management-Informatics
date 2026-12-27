@@ -1,0 +1,18 @@
+Files to copy into the Knowledge-Management-Informatics repository (same paths).
+Everything else in the repository (extras/, governance/, scripts/, papers/, .github/, docs/assets, mkdocs.yml) is unchanged.
+
+Changed
+  README.md                          structure tree corrected; new section "Reproducing the results reported in the revised paper"
+  src/indicators.py                  revised specification (imageability as distinctiveness, 4-indicator PQI, deficit indicators, priority score)
+  src/recommendations.py             ordered rules with thresholds CPS 0.6, PQI 0.4, NAD 0.5, VD 0.6
+  src/sensitivity.py                 Table 3 (weighting schemes and threshold shifts)
+  figures/sensitivity_figures.py     revised weighting schemes; reads revision/data
+  docs/indicators.md, docs/recommendation-logic.md, docs/methodology.md   formulas updated
+  notebooks/GeoAI_Urban_Planner_Pipeline.ipynb   one note cell added at the top; no code changed
+
+New
+  revision/round2_checks.ipynb        notebook version of round2_checks.py
+  revision/round2_checks.py          segmentation-error propagation, threshold positions, expert cells
+  revision/KBS_revision_analysis.ipynb
+  revision/data/AL_revised_scores.csv
+  revision/data/expert_matrix_anonymised.csv

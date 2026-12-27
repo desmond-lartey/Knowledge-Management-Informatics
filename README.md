@@ -24,9 +24,9 @@ Given aerial imagery and building footprint data for an urban area, the pipeline
 
 - A **U-Net segmentation model** that classifies built structures from NAIP aerial imagery, evaluated with standard metrics (IoU = 0.477, F1 = 0.646, Precision = 0.570, Recall = 0.746, Accuracy = 0.805 on held-out validation).
 - A **100-metre spatial grid** in which each cell carries building coverage, vegetation coverage, and road density derived from the imagery and OpenStreetMap.
-- Five **perceptual indicators** , greenness, openness, enclosure, walkability, imageability , computed as morphological proxies from overhead data.
-- A **Perceptual Quality Index (PQI)** and a **Combined Urban Risk Index (CURI)** synthesising these indicators into composite diagnostics.
-- **Rule-based planning recommendations** across four intervention categories, generated from transparent threshold logic.
+- Five **morphological indicators** (greenness, openness, enclosure, walkability, imageability) computed as overhead proxies, with imageability measured as morphological distinctiveness from the eight neighbouring cells.
+- A **Perceptual Quality Index (PQI)** of four non-redundant indicators and three **deficit indicators** (spatial quality, vegetation, network accessibility) combined into a **composite priority score**.
+- **Ordered rule-based screening suggestions** across four intervention types; the first rule that applies gives one suggestion per cell.
 - A **validation suite** producing expert face-validity statistics, inter-rater reliability, and indicator-weighting sensitivity analysis.
 
 ---
@@ -65,14 +65,18 @@ Knowledge-Management-Informatics/
 ├── data/
 │   └── sample/                      ← small worked example (AL subset)
 │
-├── figures/                        ← publication figure scripts
-│   ├── system_level_performance.py
-│   ├── model_performance.py
-│   ├── validation_figures.py
+├── figures/                        ← figure scripts
 │   └── sensitivity_figures.py
 │
-└── validation/                     ← expert rating templates & outputs
-    ├── expert_review_pack_20cells.csv
+├── revision/                       ← code and data behind the revised paper
+│   ├── KBS_revision_analysis.ipynb  ← revised PQI, priority score, stability tests, expert statistics, figures
+│   ├── round2_checks.ipynb          ← segmentation-error propagation, threshold positions, expert cells
+│   ├── round2_checks.py             ← the same checks as a script
+│   └── data/
+│       ├── AL_revised_scores.csv    ← indicator scores and suggestions for all 3,116 cells
+│       └── expert_matrix_anonymised.csv ← 20 cells x 8 anonymised raters (Likert 1-5)
+│
+└── validation/                     ← expert rating instructions
     └── INSTRUCTIONS.txt
 ```
 
@@ -103,6 +107,18 @@ The full documentation, including every equation, the recommendation logic table
 The complete demonstration uses NAIP aerial imagery and Google-Microsoft Open Buildings footprint data for one urban area in Alabama (3,116 grid cells), with the segmentation model trained across a multi-state dataset of 2,175 image-label tile pairs. Data acquisition, model training, spatial aggregation, and validation are documented step by step in [`docs/reproducibility.md`](docs/reproducibility.md).
 
 Heavy stages (tile generation, model training, inference) can be skipped if their outputs already exist, so the diagnostic and validation stages can be reproduced independently from the provided intermediate outputs.
+
+### Reproducing the results reported in the revised paper
+
+The principal results can be reproduced from the processed data in `revision/data/` without imagery or a GPU:
+
+```bash
+pip install -r requirements.txt
+python src/sensitivity.py revision/data/AL_revised_scores.csv   # Table 3: weighting and threshold stability
+python revision/round2_checks.py                                 # or revision/round2_checks.ipynb (reads the Paper 4 folder via PAPER4_DIR)
+```
+
+`src/indicators.py` and `src/recommendations.py` implement the revised specification (Sections 2.3.4 to 2.4 of the paper) and reproduce the suggestions in `AL_revised_scores.csv` for all 3,116 cells. `revision/KBS_revision_analysis.ipynb` reproduces the expert statistics (acceptance, cell-bootstrap confidence interval, Krippendorff's alpha, pairwise Spearman rho) and the revised figures; set the `PAPER4_DIR` environment variable to the folder holding the grid file and the rating folders.
 
 ---
 

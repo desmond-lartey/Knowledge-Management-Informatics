@@ -1,84 +1,53 @@
 """
 sensitivity.py
 ==============
-PQI weighting sensitivity analysis.
+Weighting sensitivity and decision stability (paper Section 2.5.3, Section 3.4, Table 3).
 
-Tests whether the spatial diagnostic pattern of the Perceptual Quality Index
-is robust to the choice of indicator weights. Reads directly from the
-diagnostic output CSV , no re-running of segmentation or aggregation needed.
-
-Reported result: Spearman rho = 0.856-0.980 across alternative weighting
-schemes relative to baseline (all 3,116 cells, p < 0.001).
+Rank correlations show whether PQI orderings are stable; they do not show that
+suggestions are stable. This module therefore also recomputes the composite
+priority score and the rule outputs for each weighting and for +/-0.05 shifts in
+each rule threshold, and reports the share of cells whose suggestion is unchanged.
 """
 
 import pandas as pd
-import numpy as np
 from scipy.stats import spearmanr
+from indicators import compute_pqi, compute_priority_scores, PQI_WEIGHTS
+from recommendations import apply_recommendations, THRESHOLDS
 
-
-# Weighting schemes: (greenness, openness, enclosure_inv, walkability, imageability)
 SCHEMES = {
-    "Baseline (0.25/0.20/0.20/0.20/0.15)":
-        dict(greenness=0.25, openness=0.20, enclosure_inv=0.20,
-             walkability=0.20, imageability=0.15),
-    "Equal weights (0.20 each)":
-        dict(greenness=0.20, openness=0.20, enclosure_inv=0.20,
-             walkability=0.20, imageability=0.20),
-    "Greenness-dominant (0.40/0.15/0.15/0.15/0.15)":
-        dict(greenness=0.40, openness=0.15, enclosure_inv=0.15,
-             walkability=0.15, imageability=0.15),
-    "Accessibility-dominant (0.15/0.15/0.15/0.40/0.15)":
-        dict(greenness=0.15, openness=0.15, enclosure_inv=0.15,
-             walkability=0.40, imageability=0.15),
+    "Equal weights": (0.25, 0.25, 0.25, 0.25),
+    "Greenness-dominant": (0.40, 0.20, 0.20, 0.20),
+    "Accessibility-dominant": (0.20, 0.20, 0.40, 0.20),
 }
 
 
-def run_sensitivity(csv_path):
-    """
-    Compute PQI under each weighting scheme and report Spearman rank
-    correlations against the baseline.
+def _suggestions(grid, weights=PQI_WEIGHTS, t=THRESHOLDS):
+    g = compute_priority_scores(compute_pqi(grid, weights))
+    return g["PQI"], apply_recommendations(g, t)["recommendations"]
 
-    Parameters
-    ----------
-    csv_path : str
-        Path to diagnostic CSV containing the five perceptual indicator
-        columns (greenness, openness, enclosure, walkability, imageability).
 
-    Returns
-    -------
-    results_df : DataFrame with columns [Weight scheme, Spearman rho, p-value]
-    pqi_df     : DataFrame of PQI scores under each scheme (one column each)
-    """
-    df = pd.read_csv(csv_path)
-
-    required = ["greenness", "openness", "enclosure", "walkability", "imageability"]
-    missing = [c for c in required if c not in df.columns]
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
-
-    df["enclosure_inv"] = 1 - df["enclosure"]
-
-    pqi_scores = {}
-    for name, weights in SCHEMES.items():
-        pqi = sum(df[col] * w for col, w in weights.items())
-        pqi_scores[name] = pqi.clip(0, 1).values
-    pqi_df = pd.DataFrame(pqi_scores)
-
-    baseline = list(SCHEMES.keys())[0]
+def decision_stability(grid):
+    """grid: output of indicators.compute_perceptual_indicators. Returns a summary table."""
+    base_pqi, base = _suggestions(grid)
     rows = []
-    for col in pqi_df.columns:
-        rho, pval = spearmanr(pqi_df[baseline], pqi_df[col])
-        rows.append({
-            "Weight scheme": col,
-            "Spearman rho vs baseline": round(rho, 4),
-            "p-value": pval,
-        })
-    results_df = pd.DataFrame(rows)
-    return results_df, pqi_df
+    for name, w in SCHEMES.items():
+        pqi, rec = _suggestions(grid, w)
+        rows.append({"Scenario": name, "Spearman rho vs baseline PQI": round(spearmanr(base_pqi, pqi)[0], 3),
+                     "Suggestions unchanged (%)": round(100 * (rec == base).mean(), 1)})
+    for key in THRESHOLDS:
+        for s in (-0.05, 0.05):
+            t = dict(THRESHOLDS); t[key] = round(t[key] + s, 2)
+            rows.append({"Scenario": f"{key.upper()} threshold {t[key]:.2f}",
+                         "Suggestions unchanged (%)": round(100 * (_suggestions(grid, t=t)[1] == base).mean(), 1)})
+    for s in (-0.05, 0.05):
+        t = {k: round(v + s, 2) for k, v in THRESHOLDS.items()}
+        rows.append({"Scenario": f"All thresholds {s:+.2f}",
+                     "Suggestions unchanged (%)": round(100 * (_suggestions(grid, t=t)[1] == base).mean(), 1)})
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":
     import sys
-    path = sys.argv[1] if len(sys.argv) > 1 else "AL_urban_grid_results.csv"
-    results, _ = run_sensitivity(path)
-    print(results.to_string(index=False))
+    from indicators import compute_perceptual_indicators
+    grid = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "revision/data/AL_revised_scores.csv")
+    print(decision_stability(compute_perceptual_indicators(grid)).to_string(index=False))
