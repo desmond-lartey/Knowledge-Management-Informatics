@@ -689,17 +689,17 @@
 <tbody>
 <tr>
 <td>1</td>
-<td><span class="arithmatex">\(CURI_i \geq 0.6\)</span> <strong>and</strong> <span class="arithmatex">\(PQI_i &lt; 0.4\)</span></td>
+<td><span class="arithmatex">\(CPS_i \geq 0.6\)</span> <strong>and</strong> <span class="arithmatex">\(PQI_i &lt; 0.4\)</span></td>
 <td>Green corridors; Walkability retrofit; Mixed-use densification</td>
 </tr>
 <tr>
 <td>2</td>
-<td><span class="arithmatex">\(\text{InfraDef}_i &gt; 0.5\)</span></td>
+<td><span class="arithmatex">\(NAD_i &gt; 0.5\)</span></td>
 <td>Improve connectivity; Pedestrian &amp; cycling infrastructure</td>
 </tr>
 <tr>
 <td>3</td>
-<td><span class="arithmatex">\(\text{EnvDeg}_i &gt; 0.6\)</span></td>
+<td><span class="arithmatex">\(VD_i &gt; 0.6\)</span></td>
 <td>Urban greening; Blue–green infrastructure</td>
 </tr>
 <tr>
@@ -709,10 +709,11 @@
 </tr>
 </tbody>
 </table>
+<p>Thresholds are heuristic screening values on the 0–1 scale of each score; they were not calibrated against planning decisions. In the Alabama demonstration they mark 25.4% of cells for the priority score, 20.6% for PQI and 15.5% for the vegetation deficit, while the network accessibility threshold applies to 64.2% of cells because many cells contain no drivable road. Suggestions indicate where an intervention type deserves examination; they do not assess feasibility.</p>
 <h2 id="rationale-for-each-rule">Rationale for each rule<a class="headerlink" href="#rationale-for-each-rule" title="Permanent link">&para;</a></h2>
-<p><strong>Priority 1 , Integrated intervention.</strong> A cell with high combined risk (<span class="arithmatex">\(CURI \geq 0.6\)</span>) and low perceptual quality (<span class="arithmatex">\(PQI &lt; 0.4\)</span>) has multiple intersecting problems: morphological, environmental, and infrastructural deficiencies co-occur. Single-dimension interventions would be insufficient, so the framework recommends an integrated package combining greening, walkability retrofitting, and mixed-use densification. This reflects contemporary planning theory emphasising multifunctional interventions for interconnected challenges.</p>
-<p><strong>Priority 2 , Connectivity intervention.</strong> A cell whose dominant problem is infrastructure deficiency (<span class="arithmatex">\(\text{InfraDef} &gt; 0.5\)</span>) , low road density combined with low walkability , needs improved network structure. The recommendation targets pedestrian and cycling infrastructure and street connectivity.</p>
-<p><strong>Priority 3 , Greening intervention.</strong> A cell whose dominant problem is environmental degradation (<span class="arithmatex">\(\text{EnvDeg} &gt; 0.6\)</span>) , low greenness , is matched with nature-based strategies: urban greening and blue-green infrastructure.</p>
+<p><strong>Priority 1 , Integrated intervention.</strong> A cell with a high composite priority score (<span class="arithmatex">\(CPS \geq 0.6\)</span>) and low perceptual quality (<span class="arithmatex">\(PQI &lt; 0.4\)</span>) shows several deficits at once. Single-dimension interventions would be insufficient, so the framework recommends an integrated package combining greening, walkability retrofitting, and mixed-use densification. This reflects contemporary planning theory emphasising multifunctional interventions for interconnected challenges.</p>
+<p><strong>Priority 2 , Connectivity intervention.</strong> A cell with a high network accessibility deficit (<span class="arithmatex">\(NAD &gt; 0.5\)</span>) , low road density combined with low walkability , needs improved network structure. The recommendation targets pedestrian and cycling infrastructure and street connectivity.</p>
+<p><strong>Priority 3 , Greening intervention.</strong> A cell with a high vegetation deficit (<span class="arithmatex">\(VD &gt; 0.6\)</span>) , low greenness , is matched with nature-based strategies: urban greening and blue-green infrastructure.</p>
 <p><strong>Priority 4 , Maintain and monitor.</strong> A cell that satisfies none of the above conditions is in a stable configuration. It requires only monitoring and incremental management, not active intervention.</p>
 <h2 id="why-the-cascade-order-matters">Why the cascade order matters<a class="headerlink" href="#why-the-cascade-order-matters" title="Permanent link">&para;</a></h2>
 <p>Because conditions are evaluated in priority order, a cell that satisfies both the integrated-intervention condition and the infrastructure-deficiency condition receives the integrated recommendation, not the connectivity one. This prevents the framework from under-prescribing for the most troubled cells. The ordering is a governance judgment encoded in the logic, and , like every threshold , it is disclosed here so that it can be scrutinised and, if a different governance context requires, recalibrated.</p>
@@ -722,7 +723,7 @@
 <p>Across the 3,116 Alabama grid cells, the recommendation distribution reflects the study area's characteristics: connectivity interventions dominate, indicating that the model most frequently identifies deficiencies in network structure and accessibility, while integrated and greening interventions emerge in more concentrated contexts. The full distribution is reported in the results and reproduced by the figure scripts in the repository.</p>
 <h2 id="reference-implementation">Reference implementation<a class="headerlink" href="#reference-implementation" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">recommend</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"combined_risk"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.6</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"PQI"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.4</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"composite_priority_score"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.6</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"PQI"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.4</span><span class="p">:</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="s2">"Green corridors; Walkability retrofit; Mixed-use densification"</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"infra_deficiency"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">:</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="k">return</span> <span class="s2">"Improve connectivity; Pedestrian &amp; cycling infrastructure"</span>

@@ -361,6 +361,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Reproducing the study">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reproducing-the-results-reported-in-the-revised-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducing the results reported in the revised paper
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -645,6 +662,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Reproducing the study">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reproducing-the-results-reported-in-the-revised-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducing the results reported in the revised paper
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -735,9 +769,9 @@
 <ul>
 <li>A <strong>U-Net segmentation model</strong> that classifies built structures from NAIP aerial imagery, evaluated with standard metrics (IoU = 0.477, F1 = 0.646, Precision = 0.570, Recall = 0.746, Accuracy = 0.805 on held-out validation).</li>
 <li>A <strong>100-metre spatial grid</strong> in which each cell carries building coverage, vegetation coverage, and road density derived from the imagery and OpenStreetMap.</li>
-<li>Five <strong>perceptual indicators</strong> , greenness, openness, enclosure, walkability, imageability , computed as morphological proxies from overhead data.</li>
-<li>A <strong>Perceptual Quality Index (PQI)</strong> and a <strong>Combined Urban Risk Index (CURI)</strong> synthesising these indicators into composite diagnostics.</li>
-<li><strong>Rule-based planning recommendations</strong> across four intervention categories, generated from transparent threshold logic.</li>
+<li>Five <strong>morphological indicators</strong> (greenness, openness, enclosure, walkability, imageability) computed as overhead proxies, with imageability measured as morphological distinctiveness from the eight neighbouring cells.</li>
+<li>A <strong>Perceptual Quality Index (PQI)</strong> of four non-redundant indicators and three <strong>deficit indicators</strong> (spatial quality, vegetation, network accessibility) combined into a <strong>composite priority score</strong>.</li>
+<li><strong>Ordered rule-based screening suggestions</strong> across four intervention types; the first rule that applies gives one suggestion per cell.</li>
 <li>A <strong>validation suite</strong> producing expert face-validity statistics, inter-rater reliability, and indicator-weighting sensitivity analysis.</li>
 </ul>
 <hr />
@@ -773,15 +807,19 @@
 <a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>├── data/
 <a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│   └── sample/                      ← small worked example (AL subset)
 <a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── figures/                        ← publication figure scripts
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>│   ├── system_level_performance.py
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>│   ├── model_performance.py
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>│   ├── validation_figures.py
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>│   └── sensitivity_figures.py
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>│
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>└── validation/                     ← expert rating templates &amp; outputs
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    ├── expert_review_pack_20cells.csv
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    └── INSTRUCTIONS.txt
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── figures/                        ← figure scripts
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>│   └── sensitivity_figures.py
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>│
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>├── revision/                       ← code and data behind the revised paper
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>│   ├── KBS_revision_analysis.ipynb  ← revised PQI, priority score, stability tests, expert statistics, figures
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>│   ├── round2_checks.ipynb          ← segmentation-error propagation, threshold positions, expert cells
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>│   ├── round2_checks.py             ← the same checks as a script
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>│   └── data/
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>│       ├── AL_revised_scores.csv    ← indicator scores and suggestions for all 3,116 cells
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>│       └── expert_matrix_anonymised.csv ← 20 cells x 8 anonymised raters (Likert 1-5)
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>│
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>└── validation/                     ← expert rating instructions
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>    └── INSTRUCTIONS.txt
 </code></pre></div>
 <hr />
 <h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
@@ -801,15 +839,22 @@
 <h2 id="reproducing-the-study">Reproducing the study<a class="headerlink" href="#reproducing-the-study" title="Permanent link">&para;</a></h2>
 <p>The complete demonstration uses NAIP aerial imagery and Google-Microsoft Open Buildings footprint data for one urban area in Alabama (3,116 grid cells), with the segmentation model trained across a multi-state dataset of 2,175 image-label tile pairs. Data acquisition, model training, spatial aggregation, and validation are documented step by step in <a href="reproducibility/"><code>docs/reproducibility.md</code></a>.</p>
 <p>Heavy stages (tile generation, model training, inference) can be skipped if their outputs already exist, so the diagnostic and validation stages can be reproduced independently from the provided intermediate outputs.</p>
+<h3 id="reproducing-the-results-reported-in-the-revised-paper">Reproducing the results reported in the revised paper<a class="headerlink" href="#reproducing-the-results-reported-in-the-revised-paper" title="Permanent link">&para;</a></h3>
+<p>The principal results can be reproduced from the processed data in <code>revision/data/</code> without imagery or a GPU:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>src/sensitivity.py<span class="w"> </span>revision/data/AL_revised_scores.csv<span class="w">   </span><span class="c1"># Table 3: weighting and threshold stability</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>python<span class="w"> </span>revision/round2_checks.py<span class="w">                                 </span><span class="c1"># or revision/round2_checks.ipynb (reads the Paper 4 folder via PAPER4_DIR)</span>
+</code></pre></div>
+<p><code>src/indicators.py</code> and <code>src/recommendations.py</code> implement the revised specification (Sections 2.3.4 to 2.4 of the paper) and reproduce the suggestions in <code>AL_revised_scores.csv</code> for all 3,116 cells. <code>revision/KBS_revision_analysis.ipynb</code> reproduces the expert statistics (acceptance, cell-bootstrap confidence interval, Krippendorff's alpha, pairwise Spearman rho) and the revised figures; set the <code>PAPER4_DIR</code> environment variable to the folder holding the grid file and the rating folders.</p>
 <hr />
 <h2 id="citation">Citation<a class="headerlink" href="#citation" title="Permanent link">&para;</a></h2>
 <p>If you use this framework, please cite:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nc">@article</span><span class="p">{</span><span class="nl">lartey_geoai_planning_intelligence</span><span class="p">,</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{GeoAI to Planning Intelligence: A Spatial Decision-Support Framework for Urban Governance}</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Lartey, Desmond and Law, Kris M. Y.}</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="na">note</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Manuscript under review}</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nc">@article</span><span class="p">{</span><span class="nl">lartey_geoai_planning_intelligence</span><span class="p">,</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{GeoAI to Planning Intelligence: A Spatial Decision-Support Framework for Urban Governance}</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Lartey, Desmond and Law, Kris M. Y.}</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="na">note</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Manuscript under review}</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>See <a href="../CITATION.cff"><code>CITATION.cff</code></a> for machine-readable citation metadata.</p>
 <hr />
