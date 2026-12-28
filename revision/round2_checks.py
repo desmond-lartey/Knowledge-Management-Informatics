@@ -1,7 +1,7 @@
 """
 round2_checks.py
 ================
-Checks added for the second revision (Reviewer 2, round 2):
+Checks added:
   1. propagation of building-segmentation error to the suggestions
   2. position of each rule threshold in its score distribution
   3. expert acceptance under the original and revised suggestions

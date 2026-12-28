@@ -1,6 +1,6 @@
-# Artificial Intelligence as knowledge infrastructure
+# Artificial Intelligence support for Spatial Planning
 
-**A Spatial Decision-Support Framework for Urban Governance**
+**A GeoAI Spatial Decision-Support Framework for Urban Governance**
 
 <p align="center">
   <a href="https://github.com/desmond-lartey/Knowledge-Management-Informatics/blob/Fires/LICENSE" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/license/desmond-lartey/Knowledge-Management-Informatics" alt="License"></a>
@@ -12,7 +12,7 @@
 
 Other companion published articles within this research is stored here: [Mapping-AI- literature-discourse](https://github.com/desmond-lartey/Mapping-literature-discourse)
 
-This repository contains the complete, reproducible pipeline for the study *"GeoAI to Planning Intelligence: A Spatial Decision-Support Framework for Urban Governance"* by Desmond Lartey and Kris M.Y. Law. It translates high-resolution aerial imagery into interpretable spatial diagnostics and planning recommendations that align with professional governance judgment.
+This repository contains the complete, reproducible pipeline for the study *"Artificial Intelligence Support for Spatial Planning: A GeoAI Decision-Support Framework for Urban Governance"* by Desmond Lartey and Kris M.Y. Law. It translates high-resolution aerial imagery into interpretable spatial diagnostics and planning recommendations that align with professional governance judgment.
 
 The framework moves GeoAI beyond pixel-level classification toward governance-relevant decision support by integrating five stages into a single pipeline: semantic segmentation of the built environment, grid-based spatial aggregation, perceptual and functional indicator computation, composite index construction, and rule-based recommendation generation. Every stage is auditable, every indicator is disclosed, and every recommendation can be traced from input to output.
 
