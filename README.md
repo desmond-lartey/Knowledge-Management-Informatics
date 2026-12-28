@@ -128,7 +128,7 @@ If you use this framework, please cite:
 
 ```bibtex
 @article{lartey_geoai_planning_intelligence,
-  title   = {GeoAI to Planning Intelligence: A Spatial Decision-Support Framework for Urban Governance},
+  title   = {Artificial Intelligence Support for Spatial Planning: A GeoAI Decision-Support Framework for Urban Governance},
   author  = {Lartey, Desmond and Law, Kris M. Y.},
   year    = {2026},
   note    = {Manuscript under review}
